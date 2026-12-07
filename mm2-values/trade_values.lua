@@ -85,22 +85,24 @@ if readfile and isfile then
 end
 
 local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
--- мягкая тема: тёплый графит, приглушённые пастельные цвета, круглые углы, еле заметные рамки
+-- «сливовая» тема: тёмно-фиолетовый фон, розовые рамки, сочные цвета результата, мультяшные шрифты
 local C = {
-    bg = rgb(29, 30, 35), card = rgb(42, 43, 50), line = rgb(255, 255, 255),
-    text = rgb(236, 234, 238), muted = rgb(152, 151, 162),
-    good = rgb(128, 204, 152), fair = rgb(230, 196, 116), bad = rgb(234, 132, 132),
+    bg = rgb(46, 26, 60), card = rgb(70, 45, 85), line = rgb(255, 120, 200),
+    text = rgb(255, 249, 253), muted = rgb(200, 172, 214),
+    good = rgb(96, 205, 110), fair = rgb(132, 150, 240), bad = rgb(240, 84, 84),
+    outline = rgb(20, 12, 28), bubble = rgb(255, 249, 253), bubbleText = rgb(80, 35, 80), plum = rgb(120, 50, 110),
 }
--- темы = акцентный цвет (мягкие, белый текст читается)
+-- темы = акцентный цвет (белый текст читается)
 local ACCENTS = {
-    rgb(98, 170, 128), rgb(222, 134, 104), rgb(204, 112, 142),
-    rgb(102, 150, 210), rgb(196, 160, 96), rgb(136, 140, 156),
+    rgb(155, 89, 182), rgb(236, 96, 170), rgb(76, 175, 80),
+    rgb(92, 107, 192), rgb(232, 168, 56), rgb(211, 47, 47),
 }
 local FONTS
 do
     -- шрифта может не быть в старой версии Roblox — тогда запасной
     local function f(name, fb) local ok, v = pcall(function() return Enum.Font[name] end); return ok and v or fb end
     FONTS = {
+    { "Supreme", Enum.Font.GothamBlack, Enum.Font.GothamBold }, -- жирные цифры, читается и по-русски
     { "Roblox", f("BuilderSansBold", Enum.Font.GothamBold), f("BuilderSans", Enum.Font.Gotham) },
     { "Gotham", Enum.Font.GothamBold, Enum.Font.GothamMedium },
     { "Classic", Enum.Font.Merriweather, Enum.Font.GothamMedium }, -- заголовки с засечками, текст — простой
@@ -111,7 +113,7 @@ do
     { "Arcade", Enum.Font.Arcade, Enum.Font.Arcade },
     }
 end
-if S.styleV ~= 5 then S.theme, S.font, S.styleV = 1, 1, 5 end -- новый вид: мягкий, шалфейный акцент, шрифт Roblox
+if S.styleV ~= 6 then S.theme, S.font, S.styleV = 1, 1, 6 end -- новый вид: сливовая тема, фиолетовый акцент, шрифт Supreme
 local function accent() return ACCENTS[S.theme] or ACCENTS[1] end
 local function fontBold() return (FONTS[S.font] or FONTS[1])[2] end
 local function fontReg() return (FONTS[S.font] or FONTS[1])[3] end
@@ -397,7 +399,19 @@ end
 -- углы чуть круглее, чем задано по месту (18 → 22, 8 → 10): мягкий вид
 local function corner(p, r) return new("UICorner", { CornerRadius = UDim.new(0, math.floor((r or 8) * 1.2 + 0.5)) }, p) end
 local function stroke(p, col, tr, th)
-    return new("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Color = col or C.line, Transparency = tr or 0.93, Thickness = th or 1 }, p)
+    return new("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Color = col or C.line, Transparency = tr or 0.72, Thickness = th or 1.5 }, p)
+end
+-- окно в сливовом стиле: розовая рамка и мягкий градиент сверху вниз (светлее вверху)
+env.TV_window = function(f)
+    new("UIGradient", { Rotation = 90, Color = ColorSequence.new(rgb(255, 236, 250), rgb(196, 176, 206)) }, f)
+    return stroke(f, C.line, 0.15, 2)
+end
+-- «пузырь» как в комиксе: сливовый фон, розовая рамка, хвостик к плашке
+env.TV_bubble = function(f)
+    f.BackgroundColor3, f.BackgroundTransparency = C.card, 0
+    stroke(f, C.line, 0.2, 2)
+    return new("Frame", { BackgroundColor3 = C.line, BackgroundTransparency = 0.2, BorderSizePixel = 0, Rotation = 45, AnchorPoint = Vector2.new(0.5, 0.5),
+        Size = UDim2.fromOffset(9, 9), Position = UDim2.new(0.5, 0, 0, 0) }, f)
 end
 local function pad(p, x, y)
     return new("UIPadding", { PaddingLeft = UDim.new(0, x), PaddingRight = UDim.new(0, x), PaddingTop = UDim.new(0, y), PaddingBottom = UDim.new(0, y) }, p)
@@ -472,7 +486,7 @@ local hud = new("Frame", {
     BackgroundColor3 = C.bg, BackgroundTransparency = 0.03,
 }, ui)
 corner(hud, 14)
-stroke(hud)
+env.TV_window(hud)
 pad(hud, 16, 10)
 list(hud, Enum.FillDirection.Vertical, 6, Enum.HorizontalAlignment.Center)
 local hudScale = new("UIScale", {}, hud)
@@ -489,23 +503,28 @@ local function sideBlock(order, align)
 end
 local youCap, youVal, youNote = sideBlock(1, Enum.HorizontalAlignment.Left)
 
-local mid = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromOffset(170, 40), LayoutOrder = 2 }, topRow)
+local mid = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromOffset(180, 48), LayoutOrder = 2 }, topRow)
 local winLabel = label(mid, { Size = UDim2.new(1, 0, 0, 18), TextXAlignment = Enum.TextXAlignment.Center }, true)
-local statusLabel = label(mid, { Size = UDim2.new(1, 0, 0, 12), Position = UDim2.new(0, 0, 1, -12), TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = C.muted })
-local track = new("Frame", { BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.9, Size = UDim2.new(1, 0, 0, 6), Position = UDim2.new(0, 0, 0, 21), BorderSizePixel = 0 }, mid)
-corner(track, 3)
+local statusLabel = label(mid, { Size = UDim2.new(1, 0, 0, 13), Position = UDim2.new(0, 0, 1, -13), TextXAlignment = Enum.TextXAlignment.Center, TextColor3 = C.muted }, true)
+-- шкала: толстая «капсула» с тёмной обводкой, заливка цветом результата, блик сверху
+local track = new("Frame", { BackgroundColor3 = C.outline, BackgroundTransparency = 0.35, Size = UDim2.new(1, 0, 0, 12), Position = UDim2.new(0, 0, 0, 21), BorderSizePixel = 0, ClipsDescendants = true }, mid)
+corner(track, 5)
+stroke(track, C.outline, 0, 2)
 local fill = new("Frame", { BackgroundColor3 = rgb(255, 255, 255), Size = UDim2.fromScale(0.5, 1), BorderSizePixel = 0 }, track)
-corner(fill, 3)
-local fillGrad = new("UIGradient", {}, fill)
-new("Frame", { BackgroundColor3 = C.text, BackgroundTransparency = 0.55, BorderSizePixel = 0, Size = UDim2.new(0, 2, 1, 6), Position = UDim2.new(0.5, -1, 0, -3) }, track)
+corner(fill, 5)
+local fillGrad = new("UIGradient", { Rotation = 90 }, fill)
+new("Frame", { BackgroundColor3 = rgb(255, 255, 255), BackgroundTransparency = 0.75, BorderSizePixel = 0, Size = UDim2.new(1, -8, 0, 3), Position = UDim2.fromOffset(4, 2), ZIndex = 2 }, track)
+new("Frame", { BackgroundColor3 = C.outline, BorderSizePixel = 0, Size = UDim2.new(0, 3, 1, 0), Position = UDim2.new(0.5, -1, 0, 0), ZIndex = 3 }, track)
 
 local themCap, themVal, themNote = sideBlock(3, Enum.HorizontalAlignment.Right)
 
 -- строка автооффера под плашкой
 local sugLine = new("Frame", { BackgroundColor3 = C.card, BackgroundTransparency = 0.2, AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.new(), LayoutOrder = 2, Visible = false }, hud)
-corner(sugLine, 8)
-pad(sugLine, 10, 4)
+corner(sugLine, 10)
+pad(sugLine, 12, 6)
+env.TV_bubble(sugLine)
 local sugText = label(sugLine, { AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.new(), TextSize = 13 })
+sugText.FontFace = Font.fromEnum(Enum.Font.FredokaOne) -- текст подсказок — округлый, «разговорный»
 
 makeDraggable(hud, hud, nil, function()
     local abs = ui.AbsoluteSize
@@ -532,11 +551,11 @@ local gear = new("TextButton", {
     BackgroundColor3 = rgb(255, 255, 255), Text = "", AutoButtonColor = false,
 }, ui)
 corner(gear, 16)
-local gearRing = stroke(gear, rgb(255, 255, 255), 0.8, 1.5)
+local gearRing = stroke(gear, C.outline, 0.1, 2)
 do
     -- фон — градиент акцента; надпись отдельным объектом, иначе градиент перекрасит и её
     local g = new("UIGradient", { Rotation = 45 }, gear)
-    themed(function() gear.BackgroundColor3 = accent(); g.Color = ColorSequence.new(rgb(255, 255, 255)) end)
+    themed(function() gear.BackgroundColor3 = accent(); g.Color = ColorSequence.new(rgb(255, 190, 232), rgb(150, 120, 170)) end)
     X.gearText = new("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "AT", TextColor3 = rgb(255, 255, 255),
         TextSize = 19, Font = Enum.Font.GothamBlack }, gear)
     X.gearImg = new("ImageLabel", { Size = UDim2.fromScale(0.8, 0.8), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
@@ -555,7 +574,7 @@ local panel = new("Frame", {
     BackgroundColor3 = C.bg, BackgroundTransparency = 0,
 }, ui)
 corner(panel, 18)
-stroke(panel)
+env.TV_window(panel)
 pad(panel, 16, 16)
 list(panel, Enum.FillDirection.Vertical, 6)
 local panelScale = new("UIScale", {}, panel)
@@ -574,7 +593,7 @@ corner(logo, 11)
 local logoGrad = new("UIGradient", { Rotation = 45 }, logo)
 themed(function()
     logo.BackgroundColor3 = accent()
-    logoGrad.Color = ColorSequence.new(rgb(255, 255, 255))
+    logoGrad.Color = ColorSequence.new(rgb(255, 190, 232), rgb(150, 120, 170))
 end)
 local title = label(head, { Size = UDim2.new(1, -96, 0, 20), Position = UDim2.fromOffset(50, 1), TextSize = 17 }, true)
 local subtitle = label(head, { Size = UDim2.new(1, -96, 0, 14), Position = UDim2.fromOffset(50, 22), TextSize = 12, TextColor3 = C.muted })
@@ -665,13 +684,13 @@ end
 local function makeToggle(r)
     local t = new("TextButton", {
         Size = UDim2.fromOffset(46, 26), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0),
-        BackgroundColor3 = rgb(72, 73, 84), Text = "", AutoButtonColor = false,
+        BackgroundColor3 = rgb(92, 64, 110), Text = "", AutoButtonColor = false,
     }, r)
     corner(t, 13)
     local k = new("Frame", { Size = UDim2.fromOffset(20, 20), Position = UDim2.fromOffset(3, 3), BackgroundColor3 = rgb(255, 255, 255) }, t)
     corner(k, 10)
     return t, function(state)
-        tween(t, 0.2, { BackgroundColor3 = state and accent() or rgb(72, 73, 84) })
+        tween(t, 0.2, { BackgroundColor3 = state and accent() or rgb(92, 64, 110) })
         tween(k, 0.2, { Position = state and UDim2.fromOffset(23, 3) or UDim2.fromOffset(3, 3) })
     end
 end
@@ -937,7 +956,7 @@ local resetBtn = new("TextButton", {
 corner(resetBtn, 11)
 local resetStroke = stroke(resetBtn, accent(), 0.5)
 themed(function() resetBtn.Font = fontBold(); resetBtn.TextColor3 = accent(); resetStroke.Color = accent() end)
-hover(resetBtn, C.card, rgb(52, 53, 62))
+hover(resetBtn, C.card, rgb(98, 64, 118))
 local footer = label(panel, { Size = UDim2.new(1, 0, 0, 14), TextSize = 11, TextColor3 = C.muted, TextXAlignment = Enum.TextXAlignment.Center, LayoutOrder = 3 })
 
 -- вкладка «Игрок»
@@ -999,7 +1018,7 @@ blPage = new("Frame", {
     Visible = false, BackgroundColor3 = C.bg, BackgroundTransparency = 0,
 }, ui)
 corner(blPage, 18)
-stroke(blPage)
+env.TV_window(blPage)
 pad(blPage, 16, 16)
 local blScale = new("UIScale", {}, blPage)
 local function fitScale() -- на маленьком экране окно уменьшается
@@ -1014,7 +1033,7 @@ local backBtn = new("TextButton", {
 corner(backBtn, 16)
 stroke(backBtn)
 themed(function() backBtn.Font = fontBold() end)
-hover(backBtn, C.card, rgb(52, 53, 62))
+hover(backBtn, C.card, rgb(98, 64, 118))
 local blTitle = label(blHead, { Size = UDim2.new(1, -260, 0, 18), Position = UDim2.fromOffset(44, 0), TextSize = 16 }, true)
 local blSub = label(blHead, { Size = UDim2.new(1, -260, 0, 14), Position = UDim2.fromOffset(44, 19), TextSize = 12, TextColor3 = C.muted })
 makeDraggable(blTitle, blPage)
@@ -1462,7 +1481,7 @@ local function refresh()
     X.declMsgLabel.Text = T("declineMsg")
     X.drawDeclMsg(S.declineMsg)
     drawOn(S.enabled)
-    gearRing.Color = S.enabled and a or C.muted
+    gearRing.Color = S.enabled and C.outline or C.muted
     -- размеры текста в плашке
     youVal.TextSize, themVal.TextSize = S.textSize + 4, S.textSize + 4
     for _, t in ipairs({ youCap, themCap, youNote, themNote, statusLabel }) do t.TextSize = math.max(9, S.textSize - 5) end
@@ -1477,7 +1496,7 @@ do
     local page = new("Frame", { Size = UDim2.fromOffset(W, 0), AutomaticSize = Enum.AutomaticSize.Y, AnchorPoint = Vector2.new(0.5, 0.5),
         Position = UDim2.fromScale(0.5, 0.5), Visible = false, BackgroundColor3 = C.bg, BackgroundTransparency = 0 }, ui)
     corner(page, 18)
-    stroke(page)
+    env.TV_window(page)
     pad(page, 16, 14)
     list(page, Enum.FillDirection.Vertical, 10)
     X.tierPage, X.tierScale = page, new("UIScale", {}, page)
@@ -4575,7 +4594,42 @@ end
 -- Запуск и цикл обновления
 ------------------------------------------------------------------
 task.spawn(function()
-    if loadValues() then notify(T("loaded"):format(valueCount)) else notify(T("failed")) end
+    -- карточка загрузки по центру: сливовая, розовая рамка, бегущая полоска; сама исчезает
+    local card = new("Frame", { Size = UDim2.fromOffset(300, 92), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42),
+        BackgroundColor3 = C.bg, ZIndex = 60 }, ui)
+    corner(card, 16)
+    env.TV_window(card)
+    local cs = new("UIScale", { Scale = 0.6 }, card)
+    tween(cs, 0.35, { Scale = sf() }, Enum.EasingStyle.Back)
+    local ttl = label(card, { Size = UDim2.new(1, -24, 0, 26), Position = UDim2.fromOffset(12, 10), TextSize = 20, ZIndex = 61,
+        Text = "Supreme Auto Trade" }, true)
+    local st = label(card, { Size = UDim2.new(1, -24, 0, 16), Position = UDim2.fromOffset(12, 38), TextSize = 13, ZIndex = 61,
+        TextColor3 = C.muted, Text = S.lang == "en" and "Loading prices…" or "Загружаю цены…" })
+    local bar = new("Frame", { Size = UDim2.new(1, -24, 0, 12), Position = UDim2.fromOffset(12, 64), BackgroundColor3 = C.outline,
+        BackgroundTransparency = 0.35, ClipsDescendants = true, ZIndex = 61 }, card)
+    corner(bar, 5)
+    stroke(bar, C.outline, 0, 2)
+    local run = new("Frame", { Size = UDim2.fromScale(0.35, 1), BackgroundColor3 = rgb(255, 255, 255), ZIndex = 62 }, bar)
+    corner(run, 5)
+    new("UIGradient", { Color = ColorSequence.new(C.line, accent()) }, run)
+    local going = true
+    task.spawn(function()
+        while going do
+            run.Position = UDim2.fromScale(-0.35, 0)
+            TweenService:Create(run, TweenInfo.new(0.9, Enum.EasingStyle.Sine), { Position = UDim2.fromScale(1, 0) }):Play()
+            task.wait(0.95)
+        end
+    end)
+    local ok = loadValues()
+    going = false
+    run.Position, run.Size = UDim2.fromScale(0, 0), UDim2.fromScale(ok and 1 or 0.08, 1)
+    st.Text = ok and T("loaded"):format(valueCount) or T("failed")
+    st.TextColor3 = ok and C.good or C.bad
+    if ok then notify(T("loaded"):format(valueCount)) else notify(T("failed")) end
+    task.wait(ok and 1.2 or 3)
+    tween(cs, 0.25, { Scale = 0 })
+    task.wait(0.3)
+    card:Destroy()
 end)
 
 -- кнопка ⚙️ всегда в пределах экрана (место могло сохраниться с другого размера окна)
@@ -4746,7 +4800,7 @@ local function tick()
     statusLabel.Text = status
     statusLabel.TextColor3 = col
     tween(fill, 0.3, { Size = UDim2.fromScale(math.clamp(share, 0.03, 1), 1) })
-    fillGrad.Color = ColorSequence.new(col) -- сплошная полоска
+    fillGrad.Color = ColorSequence.new(col:Lerp(Color3.new(1, 1, 1), 0.3), col) -- сверху светлее, как объёмная капсула
 
     -- снимок трейда для истории: кто, что даю, что получаю; видел ли «вы приняли» / «другой игрок принял»
     do
@@ -5130,9 +5184,9 @@ end)
     local function showCard(who, body)
         order += 1
         local card = new("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
-            BackgroundColor3 = C.bg, BackgroundTransparency = 0.08, LayoutOrder = -order }, feed)
-        corner(card, 10)
-        local st = stroke(card, accent(), 0.5)
+            BackgroundColor3 = C.card, BackgroundTransparency = 0.04, LayoutOrder = -order }, feed)
+        corner(card, 12)
+        local st = stroke(card, accent(), 0.2, 2)
         pad(card, 10, 7)
         new("TextLabel", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
             TextWrapped = true, RichText = true, TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = C.text,
@@ -5234,7 +5288,7 @@ end)() -- отдельная функция: у неё свой лимит 200 �
     local page = new("Frame", { Size = UDim2.fromOffset(W, H), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
         Visible = false, BackgroundColor3 = C.bg, BackgroundTransparency = 0 }, ui)
     corner(page, 18)
-    stroke(page)
+    env.TV_window(page)
     pad(page, 16, 16)
     local pscale = new("UIScale", {}, page)
     X.ordPage = page
@@ -5323,7 +5377,7 @@ end)() -- отдельная функция: у неё свой лимит 200 �
     local picker = new("Frame", { Size = UDim2.fromOffset(W, H), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
         Visible = false, BackgroundColor3 = C.bg, BackgroundTransparency = 0 }, ui)
     corner(picker, 18)
-    stroke(picker)
+    env.TV_window(picker)
     pad(picker, 16, 16)
     local pkScale = new("UIScale", {}, picker)
     X.ordPicker = picker
@@ -5634,7 +5688,7 @@ end)() -- отдельная функция: у неё свой лимит 200 �
     local win = new("Frame", { Size = UDim2.fromOffset(CW + 32, CH + 164), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
         Visible = false, BackgroundColor3 = C.bg, BackgroundTransparency = 0.02, ZIndex = 20 }, ui)
     corner(win, 16)
-    stroke(win)
+    env.TV_window(win)
     pad(win, 16, 14)
     local wscale = new("UIScale", {}, win)
     local cTitle = label(win, { Size = UDim2.new(1, -150, 0, 20), TextSize = 16, ZIndex = 21 }, true)

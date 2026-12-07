@@ -3658,8 +3658,9 @@ pcall(function() setLogo(env.TV_image("", function(a) pcall(setLogo, a) end, "au
 end)() -- отдельная функция: у неё свой лимит 200 локальных
 
 ------------------------------------------------------------------
--- Маскот слева от плашки: картинки img/mascot_*.png из репозитория (idle, talk, happy, shy).
--- Говорит в своём пузыре (по буквам, с «блипом»), радуется выгодному трейду, грустит на невыгодном.
+-- Маскот слева от плашки: картинки img/mascot_*.png из репозитория (idle, happy, angry, shy, back).
+-- Говорит в своём пузыре (по буквам, с «блипом»): радуется выгодному трейду, злится на невыгодный,
+-- отворачивается от пустого, смущается, если на неё нажать.
 ------------------------------------------------------------------
 ;(function()
 local isEn = function() return S.lang == "en" end
@@ -3680,7 +3681,8 @@ local shadow = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UD
     BackgroundColor3 = rgb(0, 0, 0), BackgroundTransparency = 0.7, BorderSizePixel = 0, ZIndex = 5 }, root)
 corner(shadow, 5)
 local body = new("ImageButton", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -6), Size = UDim2.new(1, 0, 1, -6),
-    BackgroundTransparency = 1, AutoButtonColor = false, Image = "", ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, root)
+    BackgroundTransparency = 1, AutoButtonColor = false, Image = "", ScaleType = Enum.ScaleType.Fit, ZIndex = 6,
+    ResampleMode = Enum.ResamplerMode.Pixelated }, root) -- пиксель-арт без размытия
 local bodyScale = new("UIScale", {}, body)
 -- пузырь над маскотом: кремовый, сливовая рамка, хвостик вниз
 local bubble = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 0, -6), Size = UDim2.fromOffset(190, 0),
@@ -3694,12 +3696,12 @@ local bubbleScale = new("UIScale", { Scale = 0 }, bubble)
 local said = new("TextLabel", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, TextWrapped = true,
     Font = Enum.Font.FredokaOne, TextSize = 15, TextColor3 = C.bubbleText, TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 9 }, bubble)
 
-local imgs, mood, talking, sayId = {}, "idle", false, 0
+local imgs, mood, sayId, shyUntil = {}, "idle", 0, 0
 local function show()
-    local want = imgs[(talking and imgs.talk and "talk") or mood] or imgs.idle
+    local want = imgs[(os.clock() < shyUntil and "shy") or mood] or imgs.idle
     if want and body.Image ~= want then body.Image = want end
 end
-for _, k in ipairs({ "idle", "talk", "happy", "shy" }) do
+for _, k in ipairs({ "idle", "happy", "angry", "shy", "back" }) do
     pcall(function()
         local a = env.TV_image("", function(x) imgs[k] = x; pcall(show) end, "mascot_" .. k)
         if a and a ~= "" then imgs[k] = a end
@@ -3739,10 +3741,13 @@ local function say(text, hold)
         for i = 1, n do
             if id ~= sayId then return end
             said.MaxVisibleGraphemes = i
-            if i % 3 == 1 then talking = not talking; show(); blip() end
+            if i % 3 == 1 then
+                blip()
+                bodyScale.Scale = 1.04 -- «говорит»: чуть подпрыгивает на каждом слоге
+                tween(bodyScale, 0.1, { Scale = 1 })
+            end
             task.wait(0.035)
         end
-        talking = false; show()
         task.wait(hold or 3)
         if id ~= sayId then return end
         tween(bubbleScale, 0.15, { Scale = 0 })
@@ -3759,14 +3764,13 @@ end
 local lastKind
 local function verdict()
     local c = statusLabel.TextColor3
-    local kind = (c == C.good and "good") or (c == C.bad and "bad") or (c == C.fair and "fair") or nil
-    return kind
+    return (c == C.good and "good") or (c == C.bad and "bad") or (c == C.fair and "fair") or (c == C.muted and "empty") or nil
 end
 on(statusLabel:GetPropertyChangedSignal("TextColor3"), function()
     local kind = verdict()
-    mood = (kind == "good" and "happy") or (kind == "bad" and "shy") or "idle"
+    mood = (kind == "good" and "happy") or (kind == "bad" and "angry") or (kind == "empty" and "back") or "idle"
     show()
-    if kind and kind ~= lastKind then
+    if kind and kind ~= "empty" and kind ~= lastKind then
         say(line(kind))
         if kind == "good" then hop(); sparkle() end
     end
@@ -3774,8 +3778,11 @@ on(statusLabel:GetPropertyChangedSignal("TextColor3"), function()
 end)
 on(body.Activated, function()
     hop(); blip()
+    shyUntil = os.clock() + 1.5 -- смущается, когда трогают
+    show()
+    task.delay(1.6, show)
     local kind = hud.Visible and verdict()
-    say(kind and line(kind) or line("tap"))
+    say((kind and kind ~= "empty") and line(kind) or line("tap"))
 end)
 
 -- стоит слева от плашки, видна вместе с ней; лёгкое покачивание

@@ -981,6 +981,10 @@ do
     l.Size = UDim2.new(0.75, 0, 1, 0)
     X.outLabel = l
     X.outToggle, X.drawOut = makeToggle(r)
+    r, l = row()
+    l.Size = UDim2.new(0.75, 0, 1, 0)
+    X.mascotLabel = l
+    X.mascotToggle, X.drawMascot = makeToggle(r)
 end
 
 -- вкладка «Чат»
@@ -1455,6 +1459,8 @@ local function refresh()
     tabMainBtn.Text, tabTradeBtn.Text, X.tabGameBtn.Text = T("tabMain"), T("tabTrade"), T("tabGame")
     X.afkLabel.Text, X.flingLabel.Text = T("antiAfk"), T("antiFling")
     X.drawAfk(S.antiAfk)
+    X.mascotLabel.Text = S.lang == "en" and "Mascot next to the bar" or "Маскот возле плашки"
+    X.drawMascot(S.mascot ~= false)
     X.drawFling(S.antiFling)
     X.adLabel.Text = T("chatAdvert")
     X.drawAd(S.chatAdvert)
@@ -1659,6 +1665,7 @@ on(X.accToggle.Activated, change(function() S.autoAccept = not S.autoAccept end)
 on(X.reqToggle.Activated, change(function() S.autoRequest = not S.autoRequest end))
 on(X.chatToggle.Activated, change(function() S.chatAds = not S.chatAds end))
 on(X.afkToggle.Activated, change(function() S.antiAfk = not S.antiAfk end))
+on(X.mascotToggle.Activated, change(function() S.mascot = (S.mascot == false) end))
 on(X.flingToggle.Activated, change(function() S.antiFling = not S.antiFling end))
 on(X.outToggle.Activated, change(function() S.outreach = not S.outreach; env.TV_outLast = nil end))
 on(X.adToggle.Activated, change(function() S.chatAdvert = not S.chatAdvert; env.TV_adLast = os.clock() - 110 end))
@@ -3649,6 +3656,144 @@ local function setLogo(a)
 end
 pcall(function() setLogo(env.TV_image("", function(a) pcall(setLogo, a) end, "autotradelogo")) end)
 end)() -- отдельная функция: у неё свой лимит 200 локальных
+
+------------------------------------------------------------------
+-- Маскот слева от плашки: картинки img/mascot_*.png из репозитория (idle, talk, happy, shy).
+-- Говорит в своём пузыре (по буквам, с «блипом»), радуется выгодному трейду, грустит на невыгодном.
+------------------------------------------------------------------
+;(function()
+local isEn = function() return S.lang == "en" end
+local LINES = {
+    hello = { ru = { "Привет! Я помогу с трейдами", "Я тут! Открывай трейд" }, en = { "Hi! I'll help you trade", "I'm here! Open a trade" } },
+    good = { ru = { "Выгодно! Бери", "О, это хороший трейд!", "Плюс в карман!" }, en = { "Profit! Take it", "Ooh, that's a good one!", "Nice gain!" } },
+    fair = { ru = { "Честный обмен", "Примерно поровну" }, en = { "Fair trade", "About even" } },
+    bad = { ru = { "Не-не, это невыгодно...", "Он хочет тебя обмануть", "Тут ты в минусе" }, en = { "Nope, that's a loss...", "They're ripping you off", "You lose on this one" } },
+    tap = { ru = { "Открой трейд, а я скажу, что там!", "Жду трейд!" }, en = { "Open a trade and I'll tell you!", "Waiting for a trade!" } },
+}
+local function line(kind)
+    local set = LINES[kind][isEn() and "en" or "ru"]
+    return set[math.random(1, #set)]
+end
+local root = new("Frame", { Name = "Mascot", Size = UDim2.fromOffset(112, 136), AnchorPoint = Vector2.new(1, 1), BackgroundTransparency = 1, Visible = false, ZIndex = 5 }, ui)
+local rootScale = new("UIScale", {}, root)
+local shadow = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 1, -5), Size = UDim2.new(0.55, 0, 0, 9),
+    BackgroundColor3 = rgb(0, 0, 0), BackgroundTransparency = 0.7, BorderSizePixel = 0, ZIndex = 5 }, root)
+corner(shadow, 5)
+local body = new("ImageButton", { AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -6), Size = UDim2.new(1, 0, 1, -6),
+    BackgroundTransparency = 1, AutoButtonColor = false, Image = "", ScaleType = Enum.ScaleType.Fit, ZIndex = 6 }, root)
+local bodyScale = new("UIScale", {}, body)
+-- пузырь над маскотом: кремовый, сливовая рамка, хвостик вниз
+local bubble = new("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 0, -6), Size = UDim2.fromOffset(190, 0),
+    AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = C.bubble, BorderSizePixel = 0, Visible = false, ZIndex = 8 }, root)
+corner(bubble, 12)
+stroke(bubble, C.plum, 0, 2)
+pad(bubble, 10, 6)
+new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 16, 1, 6), Size = UDim2.fromOffset(12, 12), Rotation = 45,
+    BackgroundColor3 = C.bubble, BorderSizePixel = 0, ZIndex = 7 }, bubble)
+local bubbleScale = new("UIScale", { Scale = 0 }, bubble)
+local said = new("TextLabel", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1, TextWrapped = true,
+    Font = Enum.Font.FredokaOne, TextSize = 15, TextColor3 = C.bubbleText, TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 9 }, bubble)
+
+local imgs, mood, talking, sayId = {}, "idle", false, 0
+local function show()
+    local want = imgs[(talking and imgs.talk and "talk") or mood] or imgs.idle
+    if want and body.Image ~= want then body.Image = want end
+end
+for _, k in ipairs({ "idle", "talk", "happy", "shy" }) do
+    pcall(function()
+        local a = env.TV_image("", function(x) imgs[k] = x; pcall(show) end, "mascot_" .. k)
+        if a and a ~= "" then imgs[k] = a end
+    end)
+end
+show()
+
+local function blip()
+    local snd = new("Sound", { SoundId = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.15, PlaybackSpeed = 1.15 + math.random() * 0.25 }, ui)
+    snd:Play()
+    task.delay(1, function() snd:Destroy() end)
+end
+local function sparkle()
+    local cols = { rgb(255, 215, 90), rgb(255, 255, 255), rgb(120, 230, 255) }
+    for i = 1, 6 do
+        local sp = new("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Rotation = 45, BorderSizePixel = 0, ZIndex = 9, Size = UDim2.fromOffset(0, 0),
+            Position = UDim2.fromScale(0.3 + math.random() * 0.5, 0.1 + math.random() * 0.45), BackgroundColor3 = cols[(i - 1) % 3 + 1] }, root)
+        task.delay(i * 0.06, function()
+            tween(sp, 0.25, { Size = UDim2.fromOffset(8, 8) }, Enum.EasingStyle.Back)
+            task.wait(0.45)
+            tween(sp, 0.3, { Size = UDim2.fromOffset(0, 0), Rotation = 135 })
+            task.wait(0.35)
+            sp:Destroy()
+        end)
+    end
+end
+-- сказать фразу: пузырь выпрыгивает, текст печатается по буквам, рот «открывается» сменой картинки
+local function say(text, hold)
+    if S.mascot == false or not root.Visible then return end
+    sayId += 1
+    local id = sayId
+    said.Text, said.MaxVisibleGraphemes = text, 0
+    bubble.Visible = true
+    tween(bubbleScale, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
+    task.spawn(function()
+        local n = utf8.len(text) or #text
+        for i = 1, n do
+            if id ~= sayId then return end
+            said.MaxVisibleGraphemes = i
+            if i % 3 == 1 then talking = not talking; show(); blip() end
+            task.wait(0.035)
+        end
+        talking = false; show()
+        task.wait(hold or 3)
+        if id ~= sayId then return end
+        tween(bubbleScale, 0.15, { Scale = 0 })
+        task.wait(0.16)
+        if id == sayId then bubble.Visible = false end
+    end)
+end
+local function hop()
+    tween(bodyScale, 0.1, { Scale = 1.12 }, Enum.EasingStyle.Quad)
+    task.delay(0.1, function() tween(bodyScale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back) end)
+end
+
+-- настроение по вердикту плашки (цвет надписи под шкалой = результат)
+local lastKind
+local function verdict()
+    local c = statusLabel.TextColor3
+    local kind = (c == C.good and "good") or (c == C.bad and "bad") or (c == C.fair and "fair") or nil
+    return kind
+end
+on(statusLabel:GetPropertyChangedSignal("TextColor3"), function()
+    local kind = verdict()
+    mood = (kind == "good" and "happy") or (kind == "bad" and "shy") or "idle"
+    show()
+    if kind and kind ~= lastKind then
+        say(line(kind))
+        if kind == "good" then hop(); sparkle() end
+    end
+    lastKind = kind
+end)
+on(body.Activated, function()
+    hop(); blip()
+    local kind = hud.Visible and verdict()
+    say(kind and line(kind) or line("tap"))
+end)
+
+-- стоит слева от плашки, видна вместе с ней; лёгкое покачивание
+local greeted = false
+on(RunService.Heartbeat, function()
+    local want = S.mascot ~= false and S.enabled ~= false and hud.Visible and imgs.idle ~= nil
+    if root.Visible ~= want then
+        root.Visible = want
+        if want and not greeted then greeted = true; task.delay(0.4, function() say(line("hello"), 3.5) end) end
+        if not want then lastKind = nil end
+    end
+    if not want then return end
+    local s = sf()
+    rootScale.Scale = s
+    local p, sz = hud.AbsolutePosition, hud.AbsoluteSize
+    root.Position = UDim2.fromOffset(p.X - 4, p.Y + sz.Y + math.sin(os.clock() * 2.2) * 3 * s)
+end)
+end)()
 
 -- кнопка «Отклонить» в окне трейда (Text у кнопок остаётся английским даже при переводе игры)
 local function findDeclineButton(tg)

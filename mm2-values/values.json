@@ -1735,7 +1735,7 @@
   "Cookie (Knife)": 1,
   "Cookie Set": -1,
   "Cookiecane": -1,
-  "Cookiegun": -100,
+  "Cookiegun": -75,
   "Corl": 1,
   "Corrupt": -10,
   "Corrupt Set": 2,
@@ -1791,7 +1791,7 @@
   "Flowerwood Set": -10,
   "Frosted (Knife)": 2,
   "Frostfade (Knife)": 1,
-  "Frosting": -75,
+  "Frosting": -25,
   "Frozen (Gun)": -2,
   "Frozen (Knife)": -1,
   "Frozen Set": -2,
@@ -1858,8 +1858,8 @@
   "Icepiercer": 10,
   "Icewing": -2,
   "Icicles (Gun)": -2,
-  "Icing": -75,
-  "Icing Set": -150,
+  "Icing": -25,
+  "Icing Set": -50,
   "Immortal": -5,
   "Infected (Gun)": 1,
   "JD": -1,
@@ -1875,7 +1875,7 @@
   "Lil' Alien": 1,
   "Logchopper": -1,
   "Logchopper Set": -1,
-  "Lollipop": -200,
+  "Lollipop": -50,
   "Luger": 2,
   "Luger Set": 2,
   "Lugercane": -2,
@@ -1915,7 +1915,7 @@
   "Pearl Set": -10,
   "Pearlshine": -5,
   "Pengy": -1,
-  "Peppermint Hammer": -200,
+  "Peppermint Hammer": -100,
   "Phantom": -3,
   "Piggy": 5,
   "Pine (Knife)": 5,
@@ -2023,9 +2023,9 @@
   "Traveler (Gun)": -5,
   "Traveler (Knife)": 1,
   "Traveler Set": -5,
-  "Traveler's Axe": -100,
-  "Traveler's Gun": -100,
-  "Traveler's Set": -200,
+  "Traveler's Axe": 100,
+  "Traveler's Gun": 50,
+  "Traveler's Set": 150,
   "Treat": 5,
   "Tree (2021)": 1,
   "Turkey": 25,
@@ -3432,6 +3432,10 @@
    [
     1797794195,
     4575
+   ],
+   [
+    1797885323,
+    4600
    ]
   ],
   "Chill": [
@@ -3934,6 +3938,12 @@
    [
     1792242458,
     32
+   ]
+  ],
+  "Chroma Cookiegun": [
+   [
+    1797885323,
+    4500
    ]
   ],
   "Chroma Darkbringer": [
@@ -4724,6 +4734,12 @@
     25
    ]
   ],
+  "Chroma Gingerspray": [
+   [
+    1797885323,
+    6500
+   ]
+  ],
   "Chroma Heart Wand": [
    [
     1791930360,
@@ -4916,6 +4932,12 @@
     60
    ]
   ],
+  "Chroma Lollipop": [
+   [
+    1797885323,
+    3500
+   ]
+  ],
   "Chroma Luger": [
    [
     1791930360,
@@ -5094,6 +5116,12 @@
    [
     1796159576,
     1875
+   ]
+  ],
+  "Chroma Peppermint Hammer": [
+   [
+    1797885323,
+    10500
    ]
   ],
   "Chroma Pet Set": [
@@ -5726,6 +5754,10 @@
    [
     1797794195,
     2575
+   ],
+   [
+    1797885323,
+    2600
    ]
   ],
   "Cookie": [
@@ -5786,6 +5818,10 @@
    [
     1797794195,
     575
+   ],
+   [
+    1797885323,
+    500
    ]
   ],
   "Corl": [
@@ -6860,6 +6896,10 @@
    [
     1797794195,
     6500
+   ],
+   [
+    1797885323,
+    6600
    ]
   ],
   "Evergreen": [
@@ -6938,6 +6978,10 @@
    [
     1797794195,
     2950
+   ],
+   [
+    1797885323,
+    3000
    ]
   ],
   "Evergun": [
@@ -7012,6 +7056,10 @@
    [
     1797794195,
     3550
+   ],
+   [
+    1797885323,
+    3600
    ]
   ],
   "Eye Set": [
@@ -7166,6 +7214,10 @@
    [
     1797794195,
     225
+   ],
+   [
+    1797885323,
+    200
    ]
   ],
   "Frostsaber": [
@@ -7830,6 +7882,10 @@
    [
     1797794195,
     16750
+   ],
+   [
+    1797885323,
+    17000
    ]
   ],
   "Gingerspray": [
@@ -8418,6 +8474,10 @@
    [
     1797794195,
     225
+   ],
+   [
+    1797885323,
+    200
    ]
   ],
   "Icing Set": [
@@ -8428,6 +8488,10 @@
    [
     1797794195,
     450
+   ],
+   [
+    1797885323,
+    400
    ]
   ],
   "Immortal": [
@@ -8668,6 +8732,10 @@
    [
     1797794195,
     450
+   ],
+   [
+    1797885323,
+    400
    ]
   ],
   "Luger": [
@@ -9196,6 +9264,10 @@
    [
     1797794195,
     2000
+   ],
+   [
+    1797885323,
+    1900
    ]
   ],
   "Phantom": [
@@ -11266,6 +11338,10 @@
    [
     1797724862,
     6400
+   ],
+   [
+    1797885323,
+    6500
    ]
   ],
   "Traveler's Gun": [
@@ -11344,6 +11420,10 @@
    [
     1797724862,
     4100
+   ],
+   [
+    1797885323,
+    4150
    ]
   ],
   "Traveler's Set": [
@@ -11486,6 +11566,10 @@
    [
     1797724862,
     10500
+   ],
+   [
+    1797885323,
+    10650
    ]
   ],
   "Treat": [
@@ -11824,6 +11908,10 @@
    [
     1797794195,
     1525
+   ],
+   [
+    1797885323,
+    1500
    ]
   ],
   "Vampire's Set": [
@@ -11954,6 +12042,10 @@
    [
     1797794195,
     2725
+   ],
+   [
+    1797885323,
+    2700
    ]
   ],
   "Vintage Set": [
@@ -12806,12 +12898,12 @@
    "y": 3
   },
   "Celestial": {
-   "d": 6,
+   "d": 5,
    "s": "Receding",
    "y": 4
   },
   "Celestial Set": {
-   "d": 6,
+   "d": 5,
    "s": "Receding",
    "y": 4
   },
@@ -12894,8 +12986,9 @@
    "y": 2
   },
   "Chroma Cookiegun": {
-   "d": 8,
-   "y": 8
+   "d": 6,
+   "r": "4,500 - 5,000",
+   "y": 7
   },
   "Chroma Darkbringer": {
    "d": 1,
@@ -13008,7 +13101,7 @@
    "d": 6,
    "r": "1,800 - 1,900",
    "s": "Doing Well",
-   "y": 6
+   "y": 5
   },
   "Chroma Gemstone": {
    "d": 1,
@@ -13021,7 +13114,8 @@
    "y": 2
   },
   "Chroma Gingerspray": {
-   "d": 8,
+   "d": 7,
+   "r": "6,500 - 7,250",
    "y": 8
   },
   "Chroma Heart Wand": {
@@ -13044,13 +13138,13 @@
    "d": 6,
    "r": "1,800 - 1,900",
    "s": "Doing Well",
-   "y": 6
+   "y": 5
   },
   "Chroma Icing Set": {
    "d": 6,
    "r": "3,600 - 3,800",
    "s": "Doing Well",
-   "y": 6
+   "y": 5
   },
   "Chroma Immortal": {
    "d": 5,
@@ -13069,8 +13163,9 @@
    "y": 2
   },
   "Chroma Lollipop": {
-   "d": 7,
-   "y": 7
+   "d": 6,
+   "r": "3,500 - 4,000",
+   "y": 6
   },
   "Chroma Luger": {
    "d": 1,
@@ -13095,8 +13190,9 @@
    "y": 4
   },
   "Chroma Peppermint Hammer": {
-   "d": 9,
-   "y": 9
+   "d": 8,
+   "r": "10,500 - 12,000",
+   "y": 8
   },
   "Chroma Pet Set": {
    "d": 1,
@@ -13275,8 +13371,8 @@
   },
   "Cookiegun": {
    "d": 5,
-   "r": "575 - 650",
-   "y": 5
+   "r": "500 - 575",
+   "y": 4
   },
   "Corl": {
    "d": 2,
@@ -13493,20 +13589,20 @@
    "y": 3
   },
   "Ever Set": {
-   "d": 5,
-   "r": "6,500 - 6,675",
+   "d": 6,
+   "r": "6,600 - 6,800",
    "s": "Doing Well",
    "y": 4
   },
   "Evergreen": {
-   "d": 5,
-   "r": "2,950 - 3,050",
+   "d": 6,
+   "r": "3,000 - 3,100",
    "s": "Doing Well",
    "y": 4
   },
   "Evergun": {
-   "d": 5,
-   "r": "3,550 - 3,625",
+   "d": 6,
+   "r": "3,600 - 3,700",
    "s": "Doing Well",
    "y": 4
   },
@@ -13584,7 +13680,7 @@
   },
   "Frosting": {
    "d": 4,
-   "r": "225 - 250",
+   "r": "200 - 225",
    "y": 4
   },
   "Frostsaber": {
@@ -13765,7 +13861,8 @@
   },
   "Gingerscope": {
    "d": 6,
-   "s": "Underpaid For",
+   "r": "17,000 - 17,250",
+   "s": "Doing Well",
    "y": 4
   },
   "Gingerspray": {
@@ -14003,12 +14100,12 @@
   },
   "Icing": {
    "d": 4,
-   "r": "225 - 250",
+   "r": "200 - 225",
    "y": 4
   },
   "Icing Set": {
    "d": 4,
-   "r": "450 - 500",
+   "r": "400 - 450",
    "y": 4
   },
   "Immortal": {
@@ -14115,7 +14212,7 @@
   },
   "Lollipop": {
    "d": 5,
-   "r": "450 - 525",
+   "r": "400 - 450",
    "y": 4
   },
   "Luger": {
@@ -14340,8 +14437,8 @@
    "y": 2
   },
   "Peppermint Hammer": {
-   "d": 7,
-   "r": "2,000 - 2,150",
+   "d": 6,
+   "r": "1,900 - 2,000",
    "y": 6
   },
   "Phantom": {
@@ -15297,7 +15394,7 @@
    "y": 4
   }
  },
- "last_message_id": 1584288424913928323,
+ "last_message_id": 1584670644434374719,
  "set_items": {
   "Alien Set": [
    [
@@ -16664,7 +16761,7 @@
    ]
   ]
  },
- "updated": "2026-12-20T19:16:35.155000+00:00",
+ "updated": "2026-12-21T20:35:23.390000+00:00",
  "values": {
   "<3": 7,
   "Alex": 4,
@@ -16745,7 +16842,7 @@
   "Cavern (Knife)": 7,
   "Cavern Set": 8,
   "Celestial": 2000,
-  "Celestial Set": 4575,
+  "Celestial Set": 4600,
   "Chill": 10,
   "Chilly": 3,
   "Chroma Alien Set": 32000,
@@ -16761,6 +16858,7 @@
   "Chroma Candleflame": 40,
   "Chroma Constellation": 27500,
   "Chroma Cookiecane": 32,
+  "Chroma Cookiegun": 4500,
   "Chroma Darkbringer": 65,
   "Chroma Deathshard": 33,
   "Chroma Elderwood Blade": 37,
@@ -16783,6 +16881,7 @@
   "Chroma Frosting": 1800,
   "Chroma Gemstone": 32,
   "Chroma Gingerblade": 25,
+  "Chroma Gingerspray": 6500,
   "Chroma Heart Wand": 3500,
   "Chroma Heat": 28,
   "Chroma Icecream": 1400,
@@ -16791,10 +16890,12 @@
   "Chroma Immortal": 1275,
   "Chroma Laser": 40,
   "Chroma Lightbringer": 60,
+  "Chroma Lollipop": 3500,
   "Chroma Luger": 50,
   "Chroma Mortal": 1250,
   "Chroma Mortal Set": 2525,
   "Chroma Ornament": 1875,
+  "Chroma Peppermint Hammer": 10500,
   "Chroma Pet Set": 21,
   "Chroma Raygun": 12500,
   "Chroma Sands": 850,
@@ -16826,13 +16927,13 @@
   "Coal (Knife)": 15,
   "Colored Seer Set": 16,
   "Combat II": 10,
-  "Constellation": 2575,
+  "Constellation": 2600,
   "Cookie": 1,
   "Cookie (Knife)": 1,
   "Cookie Set": 24,
   "Cookieblade": 3,
   "Cookiecane": 12,
-  "Cookiegun": 575,
+  "Cookiegun": 500,
   "Corl": 4,
   "Corrupt": 230,
   "Corrupt Set": 250,
@@ -16875,9 +16976,9 @@
   "Eternalcane": 13,
   "Eternalcane Set": 26,
   "Euro": 4,
-  "Ever Set": 6500,
-  "Evergreen": 2950,
-  "Evergun": 3550,
+  "Ever Set": 6600,
+  "Evergreen": 3000,
+  "Evergun": 3600,
   "Eye Set": 6,
   "Eyeball": 3,
   "Fairy": 3,
@@ -16894,7 +16995,7 @@
   "Frosted (Knife)": 30,
   "Frostfade": 2,
   "Frostfade (Knife)": 2,
-  "Frosting": 225,
+  "Frosting": 200,
   "Frostsaber": 10,
   "Frozen (Gun)": 3,
   "Frozen (Knife)": 1,
@@ -16932,7 +17033,7 @@
   "Gingerbread (Knife)": 85,
   "Gingerbread Set": 86,
   "Gingermint": 12,
-  "Gingerscope": 16750,
+  "Gingerscope": 17000,
   "Gingerspray": 1950,
   "Glitch1": 65,
   "Glitch2": 35,
@@ -16984,8 +17085,8 @@
   "Icewing": 13,
   "Icicles": 3,
   "Icicles (Gun)": 3,
-  "Icing": 225,
-  "Icing Set": 450,
+  "Icing": 200,
+  "Icing Set": 400,
   "Immortal": 120,
   "Indy": 2,
   "Infected": 3,
@@ -17007,7 +17108,7 @@
   "Lil' Alien": 1,
   "Logchopper": 17,
   "Logchopper Set": 30,
-  "Lollipop": 450,
+  "Lollipop": 400,
   "Luger": 20,
   "Luger Set": 108,
   "Lugercane": 13,
@@ -17051,7 +17152,7 @@
   "Pearlshine": 80,
   "Pengy": 3,
   "Peppermint": 4,
-  "Peppermint Hammer": 2000,
+  "Peppermint Hammer": 1900,
   "Phantom": 32,
   "Phaser": 5,
   "Piggy": 55,
@@ -17192,9 +17293,9 @@
   "Traveler (Gun)": 50,
   "Traveler (Knife)": 3,
   "Traveler Set": 53,
-  "Traveler's Axe": 6400,
-  "Traveler's Gun": 4100,
-  "Traveler's Set": 10500,
+  "Traveler's Axe": 6500,
+  "Traveler's Gun": 4150,
+  "Traveler's Set": 10650,
   "Treat": 200,
   "Tree": 2,
   "Tree (2021)": 2,
@@ -17209,8 +17310,8 @@
   "Vampire Set (Rare)": 4,
   "Vampire's Axe": 1200,
   "Vampire's Edge": 15,
-  "Vampire's Gun": 1525,
-  "Vampire's Set": 2725,
+  "Vampire's Gun": 1500,
+  "Vampire's Set": 2700,
   "Vintage Set": 59,
   "Virtual": 13,
   "Virtual Set": 30,

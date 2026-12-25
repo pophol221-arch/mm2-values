@@ -1696,7 +1696,7 @@
   "Chroma Frosting": -100,
   "Chroma Gemstone": -3,
   "Chroma Gingerblade": -2,
-  "Chroma Gingerspray": 1000,
+  "Chroma Gingerspray": -750,
   "Chroma Heart Wand": -100,
   "Chroma Heat": -2,
   "Chroma Icecream": -25,
@@ -1710,7 +1710,7 @@
   "Chroma Mortal": 25,
   "Chroma Mortal Set": 50,
   "Chroma Ornament": 25,
-  "Chroma Peppermint Hammer": -1250,
+  "Chroma Peppermint Hammer": -1000,
   "Chroma Pet Set": -7,
   "Chroma Raygun": -250,
   "Chroma Sands": -25,
@@ -1742,7 +1742,7 @@
   "Cookie (Knife)": 1,
   "Cookie Set": -1,
   "Cookiecane": -1,
-  "Cookiegun": -35,
+  "Cookiegun": -25,
   "Corl": 1,
   "Corrupt": -10,
   "Corrupt Set": 2,
@@ -1827,7 +1827,7 @@
   "Gingerbread Set": 5,
   "Gingermint": -1,
   "Gingerscope": 250,
-  "Gingerspray": -350,
+  "Gingerspray": -300,
   "Glitch1": -5,
   "Glitch2": -5,
   "Gold Papers": -1,
@@ -1882,7 +1882,7 @@
   "Lil' Alien": 1,
   "Logchopper": -1,
   "Logchopper Set": -1,
-  "Lollipop": -25,
+  "Lollipop": -10,
   "Luger": 2,
   "Luger Set": 2,
   "Lugercane": -2,
@@ -1922,7 +1922,7 @@
   "Pearl Set": -10,
   "Pearlshine": -5,
   "Pengy": -1,
-  "Peppermint Hammer": -200,
+  "Peppermint Hammer": -150,
   "Phantom": -3,
   "Piggy": 5,
   "Pine (Knife)": 5,
@@ -3963,6 +3963,10 @@
    [
     1798146631,
     3250
+   ],
+   [
+    1798234639,
+    3000
    ]
   ],
   "Chroma Darkbringer": [
@@ -4763,6 +4767,10 @@
    [
     1798146631,
     1400
+   ],
+   [
+    1798234639,
+    1300
    ]
   ],
   "Chroma Gemstone": [
@@ -4797,6 +4805,10 @@
    [
     1797968556,
     7500
+   ],
+   [
+    1798234639,
+    6750
    ]
   ],
   "Chroma Heart Wand": [
@@ -4897,6 +4909,10 @@
    [
     1798146631,
     1400
+   ],
+   [
+    1798234639,
+    1300
    ]
   ],
   "Chroma Icing Set": [
@@ -4915,6 +4931,10 @@
    [
     1798146631,
     2800
+   ],
+   [
+    1798234639,
+    2600
    ]
   ],
   "Chroma Immortal": [
@@ -5221,6 +5241,10 @@
    [
     1798146631,
     6750
+   ],
+   [
+    1798234639,
+    5750
    ]
   ],
   "Chroma Pet Set": [
@@ -5945,6 +5969,10 @@
    [
     1798146631,
     350
+   ],
+   [
+    1798234639,
+    325
    ]
   ],
   "Corl": [
@@ -8131,6 +8159,10 @@
    [
     1798146631,
     1450
+   ],
+   [
+    1798234639,
+    1150
    ]
   ],
   "Glitch1": [
@@ -8991,6 +9023,10 @@
    [
     1798062186,
     250
+   ],
+   [
+    1798234639,
+    240
    ]
   ],
   "Luger": [
@@ -9535,6 +9571,10 @@
    [
     1798146631,
     1300
+   ],
+   [
+    1798234639,
+    1150
    ]
   ],
   "Phantom": [
@@ -13298,7 +13338,7 @@
   },
   "Chroma Cookiegun": {
    "d": 6,
-   "r": "3,250 - 3,500",
+   "r": "3,000 - 3,250",
    "s": "Doing Well",
    "y": 5
   },
@@ -13409,7 +13449,7 @@
   },
   "Chroma Frosting": {
    "d": 5,
-   "r": "1,400 - 1,500",
+   "r": "1,300 - 1,400",
    "s": "Doing Well",
    "y": 5
   },
@@ -13424,9 +13464,10 @@
    "y": 2
   },
   "Chroma Gingerspray": {
-   "d": 7,
-   "r": "7,500 - 8,500",
-   "y": 7
+   "d": 6,
+   "r": "6,750 - 7,250",
+   "s": "Doing Well",
+   "y": 6
   },
   "Chroma Heart Wand": {
    "d": 5,
@@ -13446,13 +13487,13 @@
   },
   "Chroma Icing": {
    "d": 5,
-   "r": "1,400 - 1,500",
+   "r": "1,300 - 1,400",
    "s": "Doing Well",
    "y": 5
   },
   "Chroma Icing Set": {
    "d": 5,
-   "r": "2,800 - 3,000",
+   "r": "2,600 - 2,800",
    "s": "Doing Well",
    "y": 5
   },
@@ -13501,10 +13542,10 @@
    "y": 4
   },
   "Chroma Peppermint Hammer": {
-   "d": 7,
-   "r": "6,750 - 7,250",
+   "d": 6,
+   "r": "5,750 - 6,250",
    "s": "Doing Well",
-   "y": 7
+   "y": 6
   },
   "Chroma Pet Set": {
    "d": 1,
@@ -13683,7 +13724,7 @@
   },
   "Cookiegun": {
    "d": 3,
-   "r": "335 - 365",
+   "r": "310 - 340",
    "s": "Fluctuating",
    "y": 3
   },
@@ -14180,7 +14221,7 @@
   },
   "Gingerspray": {
    "d": 6,
-   "r": "1,450 - 1,550",
+   "r": "1,150 - 1,200",
    "s": "Doing Well",
    "y": 5
   },
@@ -14528,7 +14569,7 @@
   },
   "Lollipop": {
    "d": 3,
-   "r": "225 - 275",
+   "r": "230 - 250",
    "s": "Fluctuating",
    "y": 3
   },
@@ -14755,7 +14796,7 @@
   },
   "Peppermint Hammer": {
    "d": 6,
-   "r": "1,300 - 1,350",
+   "r": "1,150 - 1,200",
    "s": "Doing Well",
    "y": 5
   },
@@ -15711,7 +15752,7 @@
    "y": 4
   }
  },
- "last_message_id": 1585766652006367235,
+ "last_message_id": 1586135782249468129,
  "set_items": {
   "Alien Set": [
    [
@@ -17078,7 +17119,7 @@
    ]
   ]
  },
- "updated": "2026-12-24T21:10:31.958000+00:00",
+ "updated": "2026-12-25T21:37:19.466000+00:00",
  "values": {
   "<3": 7,
   "Alex": 4,
@@ -17175,7 +17216,7 @@
   "Chroma Candleflame": 40,
   "Chroma Constellation": 27500,
   "Chroma Cookiecane": 32,
-  "Chroma Cookiegun": 3250,
+  "Chroma Cookiegun": 3000,
   "Chroma Darkbringer": 65,
   "Chroma Deathshard": 33,
   "Chroma Elderwood Blade": 37,
@@ -17195,15 +17236,15 @@
   "Chroma Fire Dog": 3,
   "Chroma Fire Fox": 3,
   "Chroma Fire Pig": 3,
-  "Chroma Frosting": 1400,
+  "Chroma Frosting": 1300,
   "Chroma Gemstone": 32,
   "Chroma Gingerblade": 25,
-  "Chroma Gingerspray": 7500,
+  "Chroma Gingerspray": 6750,
   "Chroma Heart Wand": 3500,
   "Chroma Heat": 28,
   "Chroma Icecream": 1400,
-  "Chroma Icing": 1400,
-  "Chroma Icing Set": 2800,
+  "Chroma Icing": 1300,
+  "Chroma Icing Set": 2600,
   "Chroma Immortal": 1275,
   "Chroma Laser": 40,
   "Chroma Lightbringer": 60,
@@ -17212,7 +17253,7 @@
   "Chroma Mortal": 1250,
   "Chroma Mortal Set": 2525,
   "Chroma Ornament": 1875,
-  "Chroma Peppermint Hammer": 6750,
+  "Chroma Peppermint Hammer": 5750,
   "Chroma Pet Set": 21,
   "Chroma Raygun": 12500,
   "Chroma Sands": 850,
@@ -17250,7 +17291,7 @@
   "Cookie Set": 24,
   "Cookieblade": 3,
   "Cookiecane": 12,
-  "Cookiegun": 350,
+  "Cookiegun": 325,
   "Corl": 4,
   "Corrupt": 230,
   "Corrupt Set": 250,
@@ -17351,7 +17392,7 @@
   "Gingerbread Set": 86,
   "Gingermint": 12,
   "Gingerscope": 17250,
-  "Gingerspray": 1450,
+  "Gingerspray": 1150,
   "Glitch1": 65,
   "Glitch2": 35,
   "Gold Papers": 2,
@@ -17425,7 +17466,7 @@
   "Lil' Alien": 1,
   "Logchopper": 17,
   "Logchopper Set": 30,
-  "Lollipop": 250,
+  "Lollipop": 240,
   "Luger": 20,
   "Luger Set": 108,
   "Lugercane": 13,
@@ -17469,7 +17510,7 @@
   "Pearlshine": 80,
   "Pengy": 3,
   "Peppermint": 4,
-  "Peppermint Hammer": 1300,
+  "Peppermint Hammer": 1150,
   "Phantom": 32,
   "Phaser": 5,
   "Piggy": 55,
